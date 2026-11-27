@@ -51,7 +51,7 @@ CUDA program surface level runtime:
     - compiled to x86 binary
 
 - Device code
-    - compiled to PTX (parallel thread execution)
+    - compiled to PTX (parallel thread execution) instructions (The GPU equivalent of x86 or assembly just like in CPUs). PTX gets compiled down into Shader Assembly.
 
     - stable across multiple GPU generations
 
@@ -62,6 +62,7 @@ CUDA program surface level runtime:
     - allows for forward compatibility
 
 ## CUDA Hierarchy?
+This is where things start to get intuitive.
 1. Kernel executes in a thread
 2. Threads grouped into Thread Blocks (aka Blocks)
 3. Blocks grouped into a Grid
@@ -72,6 +73,17 @@ CUDA program surface level runtime:
 - `blockIdx` ⇒ index of the block in the grid
 - `blockDim` ⇒ number of threads in a block
 - `threadIdx` ⇒ index of the thread in the block
+
+## A way to think about this : 
+Imagine you have a giant 3D cubic volume. This is called a GRID.
+Inside the grid , you have a bunch of smaller cubic volumes - these are the BLOCKS. These blocks can be organized in different ways (for e.g. forming a prism).
+We can vary the size of these blocks. -> Thereby a bunch of blocks organized in the 3D volume, form a grid.
+
+Now within the blocks -> you have THREADS. These threads would do the math operations for us.
+The individual threads can communicate with each other inside of these blocks. This is an important insight , when we shall optimize code.
+
+The reason we have such pieces (blocks and threads within them) within the massive grid is to utilize the parallelism of GPUs. Each block solves a part of the puzzle.
+
 
 (more on this in video lectures)
 
