@@ -6,9 +6,26 @@ __global__ void whoami(void) {
         blockIdx.y * gridDim.x +    // floor number in this building (rows high)
         blockIdx.z * gridDim.x * gridDim.y;   // building number in this city (panes deep)
 
+// gridDim - number of blocks in the grid.
+// gridDim.x - in this 3D volume space , what is the dimension of the grid in the X direction (length)
+// gridDim.y - dimension of the grid in the Y diection (height)
+// gridDim.z - dimension of the grid in the Z direction (depth)
+
+//blockIdx - where is the block in the grid. The ID of the block is identified via X,Y and z coordinates.
+//blockidx.x - x coordinate of the block
+//blockIdx.y - y coordinate of the block
+//blockIdx.z - z coordinate of the block
+
     int block_offset =
         block_id * // times our apartment number
         blockDim.x * blockDim.y * blockDim.z; // total threads per block (people per apartment)
+
+//blockDim - How big is the block (that is nnumber of thread within it
+//blockDim.x - Number of the threads in the x direction
+//blockDim.y - Number of threads in the y direction
+//blockDim.z - Number of threads in the z direction
+
+// There's a 3D arrangement within a GRID - and there's a 3D arrangement within a block too
 
     int thread_offset =
         threadIdx.x +  
